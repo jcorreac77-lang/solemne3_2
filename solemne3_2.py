@@ -81,7 +81,6 @@ def pagina_explorar():
         st.warning("Ningún Pokémon cumple con esa combinación de filtros en el panel izquierdo.")
         return
 
-    # --- TARJETAS DE RESUMEN + POKÉMON MVP ---
     mvp = df.loc[df["Total"].idxmax()]
 
     col1, col2, col3, col4 = st.columns(4)
@@ -93,10 +92,8 @@ def pagina_explorar():
     tab_graficos, tab_datos = st.tabs(["Análisis Visual", "Tabla y Top 5"])
 
     with tab_graficos:
-        # Fila superior: Gráfico 1 y Gráfico 2 lado a lado para que no sean gigantes
         izq, der = st.columns(2)
 
-        # --- GRÁFICO 1: BARRAS HORIZONTALES ---
         with izq:
             st.subheader("1. Ranking por Categoría")
             st.caption("Muestra qué grupo tiene mejor promedio en la estadística que elijas.")
@@ -124,7 +121,6 @@ def pagina_explorar():
             ax1.set_title(f"Promedio de {stat_barras} según {agrupar_por}")
             ax1.set_xlim(0, resumen.values.max() * 1.15)
 
-            # Poner el número exacto al final de cada barra
             for barra in barras:
                 ancho = barra.get_width()
                 ax1.text(ancho + 1, barra.get_y() + barra.get_height() / 2, f"{ancho:.1f}", va="center", fontsize=8)
@@ -132,7 +128,6 @@ def pagina_explorar():
             st.pyplot(fig1)
             st.info(f"**Lectura rápida:** El grupo líder es **{etiquetas[-1]}** ({resumen.values[-1]:.1f} pts).")
 
-        # --- GRÁFICO 2: DISPERSIÓN (ATAQUE VS DEFENSA) ---
         with der:
             st.subheader("2. Mapa de Roles: Ataque vs Defensa")
             st.caption("Arriba a la derecha están los más completos; abajo a la derecha los atacantes puros.")
@@ -172,7 +167,6 @@ def pagina_explorar():
 
         st.divider()
 
-        # --- GRÁFICO 3: HISTOGRAMA ---
         st.subheader("3. ¿Qué tan común es tener un puntaje alto? (Histograma)")
         st.caption("Cada barra cuenta cuántos Pokémon caen en ese rango de puntos. La línea roja marca el promedio.")
 
